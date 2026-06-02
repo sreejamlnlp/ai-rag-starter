@@ -84,4 +84,4 @@ Uncomment the optional deps in `requirements.txt` / `pyproject.toml` (`chromadb`
 
 ## License
 
-TODO: add a license.
+Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 ai-rag-starter authors.
