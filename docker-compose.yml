@@ -1,0 +1,26 @@
+# Local / dev orchestration. Secrets come from .env (never committed).
+# Usage:
+#   docker compose up --build        # run ingestion (default CMD)
+#   docker compose run --rm app python -m src.retrieval.query "your question"
+
+services:
+  app:
+    build: .
+    image: rag-project:latest
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+    volumes:
+      # Persist data and the vector store across container restarts.
+      - ./data:/app/data
+      - ./vector_db:/app/vector_db
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import src.config"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

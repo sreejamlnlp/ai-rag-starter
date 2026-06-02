@@ -1,0 +1,14 @@
+# Non-secret application configuration.
+# Copy to config/config.yaml and adjust. Secrets belong in .env, NOT here.
+
+ingestion:
+  supported_suffixes: [".txt", ".md"]
+  chunk_size: 800
+  chunk_overlap: 120
+
+retrieval:
+  top_k: 5
+
+vector_store:
+  provider: chroma          # chroma | (extend as needed)
+  collection: documents
